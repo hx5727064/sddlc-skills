@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>SDDLC 技能体系总目录</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f7fa; color: #333; }
+h1 { text-align: center; color: #1a1a2e; margin-bottom: 5px; font-size: 28px; }
+.subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 14px; }
+.legend { display: flex; gap: 20px; justify-content: center; margin-bottom: 25px; flex-wrap: wrap; }
+.legend-item { padding: 4px 14px; border-radius: 12px; font-size: 13px; font-weight: 500; color: #fff; }
+.l1 { background: #e74c3c; } .l2 { background: #2980b9; } .l3 { background: #27ae60; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 30px; }
+th { background: #1a1a2e; color: #fff; padding: 12px 10px; text-align: left; font-size: 13px; }
+td { padding: 10px; border-bottom: 1px solid #eee; font-size: 13px; vertical-align: top; }
+tr:hover { background: #f8f9ff; }
+tr.layer-end td { border-bottom: 2px solid #ddd; }
+.type-badge { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; color: #fff; }
+.type-orch { background: #8e44ad; } .type-exec { background: #2980b9; } .type-supp { background: #27ae60; }
+.keyword { display: inline-block; background: #eef2ff; color: #4f46e5; padding: 1px 6px; border-radius: 4px; font-size: 11px; margin: 1px; white-space: nowrap; }
+.invoke-code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 11px; color: #c0392b; white-space: nowrap; }
+.dep { font-size: 11px; color: #666; }
+.footer { text-align: center; color: #999; font-size: 12px; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>SDDLC 技能体系总目录</h1>
+<p class="subtitle">Software Development Delivery Lifecycle — 12个技能 | 3层架构 | 全流程覆盖 | 基于13份SDDLC文档</p>
+
+<div class="legend">
+<span class="legend-item l1">第1层：核心编排</span>
+<span class="legend-item l2">第2层：阶段执行</span>
+<span class="legend-item l3">第3层：支撑技能</span>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>技能名</th>
+<th>中文名</th>
+<th>层级</th>
+<th>类型</th>
+<th>说明</th>
+<th>调用方式</th>
+<th>依赖</th>
+<th>调用链</th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+<td>1</td>
+<td><strong>sddlc-initiator</strong></td>
+<td>项目启动器</td>
+<td><span class="type-badge type-orch">第1层</span></td>
+<td><span class="type-badge type-orch">编排型</span></td>
+<td>项目8维度评估→选L/S/R模型→配AI角色→生成项目章程→启动开发流程。是整个SDDLC的入口。</td>
+<td>
+<span class="keyword">项目启动</span> <span class="keyword">项目评估</span> <span class="keyword">流程裁剪</span><br>
+<span class="invoke-code">skill("sddlc-initiator")</span>
+</td>
+<td class="dep">无（需用户提供项目基本信息）</td>
+<td>
+→ sddlc-ai-crew<br>
+→ sddlc-quality-gate<br>
+→ 阶段技能链
+</td>
+</tr>
+
+<tr class="layer-end">
+<td colspan="9" style="background:#fafafa; font-size:12px; color:#888;">—— 第2层：8个阶段执行技能（按SDLC顺序执行） ——</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td><strong>sddlc-requirement</strong></td>
+<td>需求阶段</td>
+<td><span class="type-badge type-exec">第2层</span></td>
+<td><span class="type-badge type-exec">阶段执行型</span></td>
+<td>需求来源识别、用户访谈/问卷/工作坊、RICE优先级排序、验收标准三段式定义、产出PRD。</td>
+<td>
+<span class="keyword">需求阶段</span> <span class="keyword">PRD</span> <span class="keyword">需求收集</span><br>
+<span class="invoke-code">skill("sddlc-requirement")</span>
+</td>
+<td class="dep">项目章程（来自 initiator）</td>
+<td>
+→ sddlc-quality-gate<br>
+→ sddlc-templates<br>
+→ 交接→sddlc-planning
+</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td><strong>sddlc-planning</strong></td>
+<td>项目规划</td>
+<td><span class="type-badge type-exec">第2层</span></td>
+<td><span class="type-badge type-exec">阶段执行型</span></td>
+<td>WBS工作分解(2-4层)、风险评估登记册、Sprint排期/看板、成本估算、项目计划。</td>
+<td>
+<span class="keyword">规划阶段</span> <span class="keyword">WBS</span> <span class="keyword">Sprint计划</span><br>
+<span class="invoke-code">skill("sddlc-planning")</span>
+</td>
+<td class="dep">PRD（来自 requirement）</td>
+<td>
+→ sddlc-quality-gate<br>
+→ sddlc-templates<br>
+→ 交接→sddlc-architecture
+</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td><strong>sddlc-architecture</strong></td>
+<td>架构设计</td>
+<td><span class="type-badge type-exec">第2层</span></td>
+<td><span class="type-badge type-exec">阶段执行型</span></td>
+<td>技术选型决策矩阵、ADR架构决策记录、C4模型架构图、API/数据库设计、NFR非功能需求规格。</td>
+<td>
+<span class="keyword">架构阶段</span> <span class="keyword">技术选型</span> <span class="keyword">ADR</span><br>
+<span class="invoke-code">skill("sddlc-architecture")</span>
+</td>
+<td class="dep">项目计划（来自 planning）</td>
+<td>
+→ sddlc-quality-gate<br>
+→ sddlc-templates<br>
+→ 交接→sddlc-development
+</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td><strong>sddlc-development</strong></td>
+<td>迭代开发</td>
+<td><span class="type-badge type-exec">第2层</span></td>
+<td><span class="type-badge type-exec">阶段执行型</span></td>
+<td>Sprint管理、Git分支策略、CI流水线、AI协作开发5步法(委托等级)、Code Review、AI代码审查。</td>
+<td>
+<span class="keyword">开发阶段</span> <span class="keyword">Sprint</span> <span class="keyword">AI协作</span><br>
+<span class="invoke-code">skill("sddlc-development")</span>
+</td>
+<td class="dep">架构设计（来自 architecture）</td>
+<td>
+→ sddlc-quality-gate<br>
+→ sddlc-ai-crew<br>
+→ 交接→sddlc-testing
+</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td><strong>sddlc-testing</strong></td>
+<td>质量保障</td>
+<td><span class="type-badge type-exec">第2层</span></td>
+<td><span class="type-badge type-exec">阶段执行型</span></td>
+<td>测试金字塔策略、等价类/边界值用例设计、AI代码专项测试(覆盖≥90%)、自动化框架选型。</td>
+<td>
+<span class="keyword">测试阶段</span> <span class="keyword">QA</span> <span class="keyword">测试策略</span><br>
+<span class="invoke-code">skill("sddlc-testing")</span>
+</td>
+<td class="dep">源码+CI（来自 development）</td>
+<td>
+→ sddlc-quality-gate<br>
+→ sddlc-templates<br>
+→ 交接→sddlc-release
+</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td><strong>sddlc-release</strong></td>
+<td>部署发布</td>
+<td><span class="type-badge type-exec">第2层</span></td>
+<td><span class="type-badge type-exec">阶段执行型</span></td>
+<td>发布策略(蓝绿/金丝雀/滚动)、发布检查清单、一键回滚方案、发布说明、监控告警就绪检查。</td>
+<td>
+<span class="keyword">发布阶段</span> <span class="keyword">CI/CD</span> <span class="keyword">上线</span><br>
+<span class="invoke-code">skill("sddlc-release")</span>
+</td>
+<td class="dep">测试报告（来自 testing）</td>
+<td>
+→ sddlc-quality-gate<br>
+→ 交接→sddlc-operations
+</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td><strong>sddlc-operations</strong></td>
+<td>运维反馈</td>
+<td><span class="type-badge type-exec">第2层</span></td>
+<td><span class="type-badge type-exec">阶段执行型</span></td>
+<td>监控配置(黄金信号)、SLO/SLI/错误预算定义、事件响应(P0-P3分级)、用户反馈闭环。</td>
+<td>
+<span class="keyword">运维阶段</span> <span class="keyword">SLO</span> <span class="keyword">监控</span><br>
+<span class="invoke-code">skill("sddlc-operations")</span>
+</td>
+<td class="dep">发布报告（来自 release）</td>
+<td>
+→ sddlc-quality-gate<br>
+→ 交接→sddlc-retrospective
+</td>
+</tr>
+
+<tr>
+<td>9</td>
+<td><strong>sddlc-retrospective</strong></td>
+<td>复盘改进</td>
+<td><span class="type-badge type-exec">第2层</span></td>
+<td><span class="type-badge type-exec">阶段执行型</span></td>
+<td>Sprint回顾/阶段复盘/项目整体复盘/事件复盘4种类型、5Whys根因分析、改进计划与跟踪。</td>
+<td>
+<span class="keyword">复盘</span> <span class="keyword">Retrospective</span> <span class="keyword">改进</span><br>
+<span class="invoke-code">skill("sddlc-retrospective")</span>
+</td>
+<td class="dep">运维数据（来自 operations）</td>
+<td>闭环→改进项→下个项目/迭代</td>
+</tr>
+
+<tr class="layer-end">
+<td colspan="9" style="background:#fafafa; font-size:12px; color:#888;">—— 第3层：3个支撑技能（跨阶段、按需调用） ——</td>
+</tr>
+
+<tr>
+<td>10</td>
+<td><strong>sddlc-ai-crew</strong></td>
+<td>AI角色配置</td>
+<td><span class="type-badge type-supp">第3层</span></td>
+<td><span class="type-badge type-supp">支撑型</span></td>
+<td>配置4层AI角色(AI主管→阶段经理→执行者→实例身份)、生成职责分离矩阵(强制/推荐规则)、AI委托等级定义。</td>
+<td>
+<span class="keyword">AI配置</span> <span class="keyword">责任链</span> <span class="keyword">AI角色</span><br>
+<span class="invoke-code">skill("sddlc-ai-crew")</span>
+</td>
+<td class="dep">项目模型（来自 initiator）</td>
+<td>被 initiator 调用，也可独立使用</td>
+</tr>
+
+<tr>
+<td>11</td>
+<td><strong>sddlc-quality-gate</strong></td>
+<td>阶段门禁</td>
+<td><span class="type-badge type-supp">第3层</span></td>
+<td><span class="type-badge type-supp">支撑型</span></td>
+<td>8阶段×3模型门禁矩阵(108项检查)、有条件通过/拒绝规则、门禁结果记录、例外处理。</td>
+<td>
+<span class="keyword">门禁检查</span> <span class="keyword">质量门禁</span><br>
+<span class="invoke-code">skill("sddlc-quality-gate")</span>
+</td>
+<td class="dep">阶段产出物</td>
+<td>被 initiator + 所有阶段技能调用</td>
+</tr>
+
+<tr>
+<td>12</td>
+<td><strong>sddlc-templates</strong></td>
+<td>模板库</td>
+<td><span class="type-badge type-supp">第3层</span></td>
+<td><span class="type-badge type-supp">支撑型</span></td>
+<td>全套SDLC模板：PRD/用户画像/验收标准/ADR/C4模型/API设计/WBS/风险登记册/Sprint计划/测试报告/发布说明等。</td>
+<td>
+<span class="keyword">模板</span> <span class="keyword">文档模板</span> <span class="keyword">PRD模板</span><br>
+<span class="invoke-code">skill("sddlc-templates")</span>
+</td>
+<td class="dep">无</td>
+<td>任意阶段按需调用</td>
+</tr>
+
+</tbody>
+</table>
+
+<h2 style="color:#1a1a2e; margin: 30px 0 15px;">调用链路一览</h2>
+
+<pre style="background:#1a1a2e; color:#e0e0e0; padding: 16px 20px; border-radius: 8px; font-size: 13px; line-height: 1.7; overflow-x: auto;">
+sddlc-initiator  ── 项目启动 ──────────────────────────────────────
+   ├── sddlc-ai-crew        (Step 3: 配置AI角色与职责分离)
+   ├── sddlc-quality-gate   (Step 4: 定义阶段门禁标准)
+   │
+   ├── ▶ sddlc-requirement  ── 需求阶段 ──→  产出: PRD
+   ├── ▶ sddlc-planning     ── 规划阶段 ──→  产出: 项目计划
+   ├── ▶ sddlc-architecture ── 架构阶段 ──→  产出: ADR+架构图
+   ├── ▶ sddlc-development  ── 开发阶段 ──→  产出: 源码+CI
+   │       └── (可选) sddlc-ai-crew 配置具体任务的AI角色
+   ├── ▶ sddlc-testing      ── 测试阶段 ──→  产出: 测试报告
+   ├── ▶ sddlc-release      ── 发布阶段 ──→  产出: 发布报告
+   ├── ▶ sddlc-operations   ── 运维阶段 ──→  产出: SLO报告
+   └── ▶ sddlc-retrospective─ 复盘阶段 ──→  产出: 改进计划 → 闭环
+
+   每阶段末尾自动调用: sddlc-quality-gate (质量门禁检查)
+   按需调用: sddlc-templates (获取文档模板)
+</pre>
+
+<div class="footer">
+生成日期: 2026-06-25 | 基于 SDDLC v4.0 文档体系 | 12个技能部署于 ~/.config/opencode/skills/sddlc-*/
+</div>
+
+</body>
+</html>
