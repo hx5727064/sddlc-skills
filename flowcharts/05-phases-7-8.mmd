@@ -1,0 +1,43 @@
+%%{init:{'flowchart':{'htmlLabels':true}}}%%
+flowchart TB
+    subgraph Phase7_8[阶段7-8: 部署发布与运维反馈]
+        direction TB
+        D1[发布前Checklist]:::opsStyle
+        D2[发布说明<br>含UI截图]:::opsStyle
+        D3[回滚预案确认]:::opsStyle
+        D4[敏感信息检查]:::opsStyle
+        D5[CDN缓存刷新]:::opsStyle
+        D6{门禁4: 发布审批}:::gateStyle
+        D6 -->|通过| D7[灰度/全量发布]:::opsStyle
+        D6 -->|拒绝| D1
+        D7 --> D8[上线后48h稳定期]:::opsStyle
+        D8 --> D9{稳定期检查}:::gateStyle
+        D9 -->|无异常| D10[稳定期结束]:::opsStyle
+        D9 -->|错误率超基线| D11{{触发回滚}}:::exceptionStyle
+        D11 --> D12[执行回滚预案]:::exceptionStyle
+        D12 --> D13[根因分析]:::exceptionStyle
+        
+        D10 --> D14[SLO/SLI监控]:::opsStyle
+        D14 --> D15[工单分类处理]:::opsStyle
+        D15 --> D16[数据验证]:::pmStyle
+        D16 --> D17[资源利用率追踪]:::financeStyle
+        D17 --> D18{反馈判断}:::decisionStyle
+        D18 -->|新需求| START[进入下一轮迭代]
+        D18 -->|Bug| FIX[进入修复流程]
+        D18 -->|技术改进| TECH[进入技术债]
+    end
+
+    subgraph Roles4[角色分工]
+        R4_OPS[运营: 发布审批]:::roleStyle
+        R4_DIR[项目总监: 最终确认]:::roleStyle
+        R4_PM[产品: 数据验证]:::roleStyle
+        R4_FIN[财务: 成本追踪]:::roleStyle
+    end
+
+    classDef opsStyle fill:#fff8e1,stroke:#ff8f00,color:#000
+    classDef gateStyle fill:#fff3e0,stroke:#f57c00,color:#000
+    classDef exceptionStyle fill:#fce4ec,stroke:#d32f2f,color:#000
+    classDef pmStyle fill:#e1f5fe,stroke:#0288d1,color:#000
+    classDef financeStyle fill:#fce4ec,stroke:#c62828,color:#000
+    classDef decisionStyle fill:#f3e5f5,stroke:#7b1fa2,color:#000
+    classDef roleStyle fill:#e8f5e9,stroke:#388e3c,color:#000

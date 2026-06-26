@@ -1,0 +1,34 @@
+%%{init:{'flowchart':{'htmlLabels':true}}}%%
+flowchart TB
+    subgraph Org[组织架构与决策权体系]
+        direction TB
+        U[你/项目发起人<br>战略决策: 做不做/值不值]:::sponsorStyle
+        
+        PD[项目总监<br>对你汇报/对整体负责<br>跨环节裁决/资源调配]:::directorStyle
+        
+        PM[产品经理<br>需求阶段负责人<br>决策: 优先级/范围]:::roleStyle
+        ARCH[架构师<br>设计阶段负责人<br>决策: 技术栈/架构]:::roleStyle
+        TL[技术负责人<br>开发阶段负责人<br>决策: 实现方案]:::roleStyle
+        QA[QA负责人<br>测试阶段负责人<br>决策: P0/P1一票否决]:::roleStyle
+        OPS[运营负责人<br>发布阶段负责人<br>决策: 发布时间窗口]:::roleStyle
+        FIN[财务对接人<br>成本全程管控<br>决策: 成本红线]:::roleStyle
+        
+        DEV[开发工程师<br>对技术负责人汇报]:::roleStyle
+        SEC[安全工程师<br>安全一票否决]:::roleStyle
+        UI[UI/UX设计师<br>交互决策权]:::roleStyle
+        
+        U -->|汇报| PD
+        PD -->|环节管理| PM
+        PD -->|环节管理| ARCH
+        PD -->|环节管理| TL
+        PD -->|环节管理| QA
+        PD -->|环节管理| OPS
+        PD -->|环节管理| FIN
+        TL -->|团队管理| DEV
+        PD -->|专项| SEC
+        PD -->|专项| UI
+    end
+
+    classDef sponsorStyle fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px,color:#000
+    classDef directorStyle fill:#e8eaf6,stroke:#3949ab,stroke-width:3px,color:#000
+    classDef roleStyle fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#000

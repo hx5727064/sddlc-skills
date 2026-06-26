@@ -1,0 +1,45 @@
+%%{init:{'flowchart':{'htmlLabels':true}}}%%
+flowchart TB
+    subgraph Legend[图例说明]
+        L1[阶段]:::phaseStyle
+        L2[质量门禁]:::gateStyle
+        L3[角色/负责人]:::roleStyle
+        L4[异常路径]:::exceptionStyle
+        L5[决策点]:::decisionStyle
+        L6[AI协作点]:::aiStyle
+    end
+
+    subgraph Overview[软件开发完整流程总览 — 8阶段 + 质量门禁 + 角色体系]
+        S([项目启动]):::phaseStyle --> G1{门禁1: 项目章程审批}:::gateStyle
+        G1 --> R1[产品经理: 定义需求]:::roleStyle
+        R1 --> P2[阶段1: 需求分析]:::phaseStyle
+        P2 --> G2{门禁2: PRD评审}:::gateStyle
+        G2 --> R2[架构师: 设计架构]:::roleStyle
+        R2 --> P3[阶段2: 架构设计]:::phaseStyle
+        P3 --> G3{门禁3: 架构评审}:::gateStyle
+        G3 --> R3[技术负责人: 规划开发]:::roleStyle
+        R3 --> P4[阶段3: 项目规划]:::phaseStyle
+        P4 --> G4{门禁4: 规划审批}:::gateStyle
+        G4 --> P5[阶段4: 详细设计]:::phaseStyle
+        P5 --> G5{门禁5: 设计评审}:::gateStyle
+        G5 --> R4[开发者+AI: 编码实现]:::roleStyle
+        R4 --> P6[阶段5: 迭代开发]:::phaseStyle
+        P6 --> G6{门禁6: 代码审查+CI}:::gateStyle
+        G6 --> R5[QA: 质量保障]:::roleStyle
+        R5 --> P7[阶段6: 测试]:::phaseStyle
+        P7 --> G7{门禁7: 测试退出}:::gateStyle
+        G7 --> R6[运营: 部署发布]:::roleStyle
+        R6 --> P8[阶段7: 部署发布]:::phaseStyle
+        P8 --> G8{门禁8: 发布审批}:::gateStyle
+        G8 --> P9[阶段8: 运维反馈]:::phaseStyle
+        P9 --> FB{{反馈闭环}}:::decisionStyle
+        FB -->|新需求| R1
+        FB -->|Bug| P6
+    end
+
+    classDef phaseStyle fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000
+    classDef gateStyle fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#000
+    classDef roleStyle fill:#e8f5e9,stroke:#388e3c,stroke-width:1px,color:#000
+    classDef exceptionStyle fill:#fce4ec,stroke:#d32f2f,stroke-width:2px,color:#000
+    classDef decisionStyle fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#000
+    classDef aiStyle fill:#e0f7fa,stroke:#00acc1,stroke-width:2px,color:#000

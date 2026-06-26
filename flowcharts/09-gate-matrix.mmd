@@ -1,0 +1,45 @@
+flowchart TB
+    subgraph Gate_Matrix[质量门禁责任矩阵]
+
+        G1{门禁1<br>项目章程}:::gateStyle
+        G1 --> G1_P{审批: 你}
+        G1_P --> G1_I[知情: 全员]
+
+        G2{门禁2<br>PRD评审}:::gateStyle
+        G2 --> G2_P{审批: 项目总监}
+        G2_P --> G2_R[参与: PM+架构师+TL]
+        G2_R --> G2_I[知情: 全队]
+
+        G3{门禁3<br>架构评审}:::gateStyle
+        G3 --> G3_P{审批: 项目总监}
+        G3_P --> G3_R[参与: 架构师+TL+安全]
+        G3_R --> G3_I[知情: 全队]
+
+        G4{门禁4<br>规划审批}:::gateStyle
+        G4 --> G4_P{审批: 你}
+        G4_P --> G4_R[参与: PM+TL+财务]
+        G4_R --> G4_I[知情: 全员]
+
+        G5{门禁5<br>设计评审}:::gateStyle
+        G5 --> G5_P{审批: 技术负责人}
+        G5_P --> G5_R[参与: 开发+QA]
+        G5_R --> G5_I[知情: 全队]
+
+        G6{门禁6<br>代码审查}:::gateStyle
+        G6 --> G6_P{审批: 技术负责人}
+        G6_P --> G6_R[参与: 至少1名开发]
+        G6_R --> G6_I[知情: 提交者+审查者]
+
+        G7{门禁7<br>测试退出}:::gateStyle
+        G7 --> G7_P{审批: QA负责人}
+        G7_P --> G7_R[参与: 开发+PM]
+        G7_R --> G7_I[知情: 全队]
+
+        G8{门禁8<br>发布审批}:::gateStyle
+        G8 --> G8_P{审批: 项目总监+你}
+        G8_P --> G8_R[参与: 运营+QA+TL]
+        G8_R --> G8_I[知情: 全员]
+
+    end
+
+    classDef gateStyle fill:#fff3e0,stroke:#f57c00

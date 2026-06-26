@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph Decisions[常见决策树]
+
+        DQ1{需求变更}:::dQStyle
+        DQ1 -->|不影响进度| D1[接受变更<br>更新Backlog]:::dAStyle
+        DQ1 -->|影响进度| D1_1{影响范围？}:::dQStyle
+        D1_1 -->|<1天| D1_1a[评估后纳入当前Sprint]:::dAStyle
+        D1_1 -->|1-3天| D1_1b[推至下个Sprint]:::dAStyle
+        D1_1 -->|>3天| D1_1c[提交变更控制<br>重新规划]:::dAStyle
+
+        DQ2{Bug优先级判定}:::dQStyle
+        DQ2 -->|阻塞流程/P0| D2[立即修复<br>中断当前工作]:::dAStyle
+        DQ2 -->|严重/P1| D2_1{是否有规避方式？}:::dQStyle
+        D2_1 -->|有| D2_1a[记录+规避<br>下个Sprint修复]:::dAStyle
+        D2_1 -->|无| D2_1b[当前Sprint修复]:::dAStyle
+        DQ2 -->|一般/P2| D2_2[进入Backlog<br>按优先级排队]:::dAStyle
+        DQ2 -->|轻微/P3| D2_3[记录<br>有空再修]:::dAStyle
+
+        DQ3{可以发布吗？}:::dQStyle
+        DQ3 -->|P0/P1未修复| D3[不能发<br>继续修复]:::dAStyle
+        DQ3 -->|所有P0/P1已修复| D3_1{测试通过？}:::dQStyle
+        D3_1 -->|全部通过| D3_1a[可以发布]:::dAStyle
+        D3_1 -->|部分未通过| D3_1b[评估影响<br>决定是否推迟]:::dAStyle
+
+        DQ4{技术债处理}:::dQStyle
+        DQ4 -->|当前Sprint<br>空闲期| D4[挑选高优先级债<br>立即偿还]:::dAStyle
+        DQ4 -->|新功能依赖| D4_1[优先还债<br>再开发新功能]:::dAStyle
+        DQ4 -->|债务积累过多| D4_2[设立专门Sprint<br>集中清理]:::dAStyle
+
+    end
+
+    classDef dQStyle fill:#f3e5f5,stroke:#7b1fa2
+    classDef dAStyle fill:#e8f5e9,stroke:#388e3c

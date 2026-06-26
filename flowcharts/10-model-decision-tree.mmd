@@ -1,0 +1,28 @@
+flowchart TB
+    Q1{涉及资金交易<br>或用户敏感数据？}:::decisionStyle
+    Q1 -->|是| Q1_1{受金融/医疗<br>合规监管？}:::decisionStyle
+    Q1_1 -->|是| R[模型-R: 严谨]:::resultR
+    Q1_1 -->|否| Q2
+
+    Q1 -->|否| Q2{团队规模？}:::decisionStyle
+
+    Q2 -->|1-3人| L[模型-L: 轻量]:::resultL
+    Q2 -->|4-9人| Q3
+    Q2 -->|10-25人| S[模型-S: 标准]:::resultS
+    Q2 -->|25+人| R
+
+    Q3{产品给谁用？}:::decisionStyle
+    Q3 -->|内部团队| L
+    Q3 -->|外部客户| S
+    Q3 -->|公开市场| Q4
+    Q3 -->|平台/生态| S
+
+    Q4{当前阶段？}:::decisionStyle
+    Q4 -->|验证MVP| L
+    Q4 -->|已有用户| S
+    Q4 -->|规模扩张| R
+
+    classDef decisionStyle fill:#f3e5f5,stroke:#7b1fa2
+    classDef resultL fill:#e8f5e9,stroke:#388e3c,stroke-width:3px
+    classDef resultS fill:#e3f2fd,stroke:#1565c0,stroke-width:3px
+    classDef resultR fill:#fce4ec,stroke:#d32f2f,stroke-width:3px

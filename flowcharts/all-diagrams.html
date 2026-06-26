@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>软件开发完整流程 — 11张流程图</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; padding: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { text-align: center; color: #1a1a2e; margin-bottom: 8px; font-size: 28px; }
+        .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 14px; }
+        .diagram-card { background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 30px; overflow: hidden; }
+        .diagram-header { background: #1a73e8; color: white; padding: 14px 24px; font-size: 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+        .diagram-header .badge { background: rgba(255,255,255,0.2); padding: 2px 10px; border-radius: 12px; font-size: 12px; }
+        .diagram-body { padding: 20px; overflow-x: auto; }
+        .diagram-body .mermaid { display: flex; justify-content: center; min-width: 800px; }
+        .legend { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; padding: 10px; background: #f8f9fa; border-radius: 8px; }
+        .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #555; }
+        .legend-color { width: 16px; height: 16px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.1); }
+        .nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+        .nav-btn { padding: 8px 18px; border: none; border-radius: 20px; background: white; color: #333; cursor: pointer; font-size: 13px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); transition: all 0.2s; }
+        .nav-btn:hover { background: #1a73e8; color: white; transform: translateY(-1px); }
+        .nav-btn.active { background: #1a73e8; color: white; }
+        .nav-btn.new { border: 2px solid #34a853; }
+        .footer { text-align: center; color: #999; font-size: 12px; padding: 20px; }
+        @media print { .nav { display: none; } .diagram-card { break-inside: avoid; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>软件开发项目完整流程 — 11张流程图</h1>
+    <p class="subtitle">涵盖8阶段 · 8道质量门禁 · 14角色 · AI协作 · 异常处理 · 角色分工 · 决策树</p>
+
+    <div class="nav">
+        <button class="nav-btn active" onclick="scrollToDiagram(0)">图1 总览</button>
+        <button class="nav-btn" onclick="scrollToDiagram(1)">图2 需求规划</button>
+        <button class="nav-btn" onclick="scrollToDiagram(2)">图3 架构设计</button>
+        <button class="nav-btn" onclick="scrollToDiagram(3)">图4 开发测试</button>
+        <button class="nav-btn" onclick="scrollToDiagram(4)">图5 部署运维</button>
+        <button class="nav-btn" onclick="scrollToDiagram(5)">图6 组织架构</button>
+        <button class="nav-btn" onclick="scrollToDiagram(6)">图7 异常处理</button>
+        <button class="nav-btn new" onclick="scrollToDiagram(7)">图8 角色泳道</button>
+        <button class="nav-btn new" onclick="scrollToDiagram(8)">图9 门禁矩阵</button>
+        <button class="nav-btn new" onclick="scrollToDiagram(9)">图10 模型选择</button>
+        <button class="nav-btn new" onclick="scrollToDiagram(10)">图11 决策树</button>
+    </div>
+
+    <div class="legend">
+        <span class="legend-item"><span class="legend-color" style="background:#e1f5fe;border-color:#0288d1"></span> 阶段/流程</span>
+        <span class="legend-item"><span class="legend-color" style="background:#fff3e0;border-color:#f57c00"></span> 质量门禁</span>
+        <span class="legend-item"><span class="legend-color" style="background:#e8f5e9;border-color:#388e3c"></span> 角色负责</span>
+        <span class="legend-item"><span class="legend-color" style="background:#fce4ec;border-color:#d32f2f"></span> 异常/决策</span>
+        <span class="legend-item"><span class="legend-color" style="background:#e0f7fa;border-color:#00acc1"></span> AI协作点</span>
+        <span class="legend-item"><span class="legend-color" style="background:#f3e5f5;border-color:#7b1fa2"></span> 决策/升级</span>
+    </div>
+
+    <!-- 图1: 主流程总览 -->
+    <div class="diagram-card" id="diagram-0">
+        <div class="diagram-header"><span>图1：8阶段主流程总览</span><span class="badge">8阶段 · 8门禁 · 14角色 · 反馈闭环</span></div>
+        <div class="diagram-body">
+            <pre class="mermaid">
+                flowchart TB
+                    subgraph Overview[软件开发完整流程总览]
+                        S([项目启动]):::phaseStyle --> G1{门禁1: 项目章程审批}:::gateStyle
+                        G1 --> R1[PM: 定义需求]:::roleStyle
+                        R1 --> P2[阶段1: 需求分析]:::phaseStyle
+                        P2 --> G2{门禁2: PRD评审}:::gateStyle
+                        G2 --> R2[架构师: 架构设计]:::roleStyle
+                        R2 --> P3[阶段2: 架构设计]:::phaseStyle
+                        P3 --> G3{门禁3: 架构评审}:::gateStyle
+                        G3 --> R3[技术负责人: 规划]:::roleStyle
+                        R3 --> P4[阶段3: 项目规划]:::phaseStyle
+                        P4 --> G4{门禁4: 规划审批}:::gateStyle
+                        G4 --> P5[阶段4: 详细设计]:::phaseStyle
+                        P5 --> G5{门禁5: 设计评审}:::gateStyle
+                        G5 --> R4[Dev+AI: 编码实现]:::roleStyle
+                        R4 --> P6[阶段5: 迭代开发]:::phaseStyle
+                        P6 --> G6{门禁6: 代码审查+CI}:::gateStyle
+                        G6 --> R5[QA: 质量保障]:::roleStyle
+                        R5 --> P7[阶段6: 测试]:::phaseStyle
+                        P7 --> G7{门禁7: 测试退出}:::gateStyle
+                        G7 --> R6[运营: 部署发布]:::roleStyle
+                        R6 --> P8[阶段7: 部署发布]:::phaseStyle
+                        P8 --> G8{门禁8: 发布审批}:::gateStyle
+                        G8 --> P9[阶段8: 运维反馈]:::phaseStyle
+                        P9 --> FB{{反馈闭环}}:::decisionStyle
+                        FB -->|新需求| R1
+                        FB -->|Bug| P6
+                        FB -->|技术改进| P4
+                    end
+                    classDef phaseStyle fill:#e1f5fe,stroke:#0288d1,color:#000
+                    classDef gateStyle fill:#fff3e0,stroke:#f57c00,color:#000
+                    classDef roleStyle fill:#e8f5e9,stroke:#388e3c,color:#000
+                    classDef decisionStyle fill:#f3e5f5,stroke:#7b1fa2,color:#000
+            </pre>
+        </div>
+    </div>
+
+    <!-- 图2: 阶段1-2 需求与规划 -->
+    <div class="diagram-card" id="diagram-1">
+        <div class="diagram-header"><span>图2：阶段1-2 需求分析与规划（详细）</span><span class="badge">用户画像 → ROI → PRD → 运营就绪</span></div>
+        <div class="diagram-body">
+            <pre class="mermaid">
+                flowchart TB
+                    subgraph Phase1_2[阶段1-2: 需求分析与规划]
+                        direction TB
+                        A1[需求收集]:::phaseStyle
+                        A2[用户画像定义]:::phaseStyle
+                        A3[编写用户故事<br>含正/负/边界场景]:::phaseStyle
+                        A4[MoSCoW优先级排序]:::phaseStyle
+                        A5[RICE评分]:::phaseStyle
+                        A6[ROI评估]:::financeStyle
+                        A7[不做清单记录]:::phaseStyle
+                        A8[变更影响评估模板]:::phaseStyle
+                        A9{门禁: PRD评审}:::gateStyle
+                        A9 -->|通过| A10[发布说明初稿]:::opsStyle
+                        A9 -->|退回补充| A3
+                        A10 --> A11[运营就绪检查<br>FAQ/培训/监控]:::opsStyle
+                        A11 --> G1{项目总监审批}:::gateStyle
+                        G1 -->|通过| NEXT[进入设计阶段]
+                        G1 -->|退回| A3
+                    end
+                    classDef phaseStyle fill:#e1f5fe,stroke:#0288d1,color:#000
+                    classDef gateStyle fill:#fff3e0,stroke:#f57c00,color:#000
+                    classDef financeStyle fill:#fce4ec,stroke:#c62828,color:#000
+                    classDef opsStyle fill:#fff8e1,stroke:#ff8f00,color:#000
+            </pre>
+        </div>
+    </div>
+
+    <!-- 图3: 阶段3-4 架构设计 -->
+    <div class="diagram-card" id="diagram-2">
+        <div class="diagram-header"><span>图3：阶段3-4 架构设计与详细设计</span><span class="badge">原则 → 选型 → ADR → ERD → 安全 → 成本</span></div>
+        <div class="diagram-body">
+            <pre class="mermaid">
+                flowchart TB
+                    subgraph Phase3_4[阶段3-4: 架构设计与详细设计]
+                        direction TB
+                        B1[架构原则定义<br>模块化/单一职责/12-Factor]:::archStyle
+                        B2[技术选型决策矩阵<br>团队熟悉度/性能/社区]:::archStyle
+                        B3[ADR记录<br>含状态/编号/替代方案]:::archStyle
+                        B4[C4模型架构图<br>Context/Container/Component]:::archStyle
+                        B5[数据模型ERD<br>含索引/迁移策略]:::archStyle
+                        B6[API规范OpenAPI<br>含版本策略]:::archStyle
+                        B7[非功能需求量化<br>P99/可用性/RPO]:::archStyle
+                        B8[安全架构评审<br>认证/授权/加密/注入]:::secStyle
+                        B9[依赖管理策略<br>选包/更新/审计]:::archStyle
+                        B10[统一错误码规范]:::archStyle
+                        B11{门禁: 设计评审}:::gateStyle
+                        B1 --> B2 --> B3 --> B4 --> B5 --> B6 --> B7 --> B8 --> B9 --> B10 --> B11
+                        B11 -->|通过| B12[成本估算]:::financeStyle
+                        B11 -->|退回| B2
+                        B12 --> B13[WBS工作分解]:::phaseStyle
+                        B13 --> B14[风险登记册]:::phaseStyle
+                        B14 --> G2{项目总监审批}:::gateStyle
+                    end
+                    classDef archStyle fill:#e8eaf6,stroke:#3949ab,color:#000
+                    classDef gateStyle fill:#fff3e0,stroke:#f57c00,color:#000
+                    classDef secStyle fill:#fce4ec,stroke:#c62828,color:#000
+                    classDef financeStyle fill:#fce4ec,stroke:#c62828,color:#000
+                    classDef phaseStyle fill:#e1f5fe,stroke:#0288d1,color:#000
+            </pre>
+        </div>
+    </div>
+
+    <!-- 图4: 阶段5-6 开发与测试 -->
+    <div class="diagram-card" id="diagram-3">
+        <div class="diagram-header"><span>图4：阶段5-6 迭代开发与测试（含AI协作）</span><span class="badge">AI委托等级 → CR → 测试 → 根因 → 退出标准</span></div>
+        <div class="diagram-body">
+            <pre class="mermaid">
+                flowchart TB
+                    subgraph Phase5_6[阶段5-6: 迭代开发与测试]
+                        direction TB
+                        C1[Sprint规划<br>从Backlog取任务]:::devStyle
+                        C2{AI委托等级判定}:::aiStyle
+                        C2 -->|AUTO-FULL| C3[AI直接生成<br>样板代码/类型定义]:::aiStyle
+                        C2 -->|COLLAB-PROPOSE| C4[AI出方案<br>人确认后执行]:::aiStyle
+                        C2 -->|COLLAB-ADVISE| C5[AI出多方案<br>人决策]:::aiStyle
+                        C2 -->|HUMAN-LED| C6[人主导<br>AI辅助]:::aiStyle
+                        C3 --> C7[自审+同伴审查]:::devStyle
+                        C4 --> C7
+                        C5 --> C7
+                        C6 --> C7
+                        C7 --> C8[AI代码专项检查<br>幻觉/虚假依赖]:::aiStyle
+                        C8 --> C9{架构审查触发}:::archStyle
+                        C9 -->|触发| C9a[架构师评审]:::archStyle
+                        C9 -->|不触发| C10
+                        C9a --> C10[技术债记录]:::devStyle
+                        C10 --> C11[CI流水线<br>Lint→测试→构建]:::devStyle
+                        C11 --> C12[单元+集成测试]:::qaStyle
+                        C12 --> C13[测试用例评审<br>QA审查覆盖]:::qaStyle
+                        C13 --> C14[缺陷管理+根因分析<br>代码/设计/需求/环境]:::qaStyle
+                        C14 --> C15[安全扫描]:::secStyle
+                        C15 --> C16[测试退出标准检查<br>覆盖率/P0/P1/回归]:::qaStyle
+                        C16 --> G3{QA门禁}:::gateStyle
+                        G3 -->|通过| NEXT[进入发布阶段]
+                        G3 -->|P0/P1未修复| C14
+                    end
+                    classDef devStyle fill:#e1f5fe,stroke:#0288d1,color:#000
+                    classDef qaStyle fill:#e8f5e9,stroke:#388e3c,color:#000
+                    classDef gateStyle fill:#fff3e0,stroke:#f57c00,color:#000
+                    classDef aiStyle fill:#e0f7fa,stroke:#00acc1,color:#000
+                    classDef archStyle fill:#e8eaf6,stroke:#3949ab,color:#000
+                    classDef secStyle fill:#fce4ec,stroke:#c62828,color:#000
+            </pre>
+        </div>
+    </div>
+
+    <!-- 图5: 阶段7-8 部署与运维 -->
+    <div class="diagram-card" id="diagram-4">
+        <div class="diagram-header"><span>图5：阶段7-8 部署发布与运维反馈</span><span class="badge">发布 → 稳定期 → SLO → 工单 → 数据验证 → 反馈闭环</span></div>
+        <div class="diagram-body">
+            <pre class="mermaid">
+                flowchart TB
+                    subgraph Phase7_8[阶段7-8: 部署发布与运维反馈]
+                        direction TB
+                        D1[发布前Checklist<br>备份/迁移/CDN/监控]:::opsStyle
+                        D2[发布说明<br>含UI变更截图]:::opsStyle
+                        D3[回滚预案确认<br>触发条件/步骤/RTO]:::opsStyle
+                        D4[敏感信息检查<br>密钥/密码/env]:::opsStyle
+                        D5{发布审批}:::gateStyle
+                        D5 -->|通过| D6[灰度/全量发布]:::opsStyle
+                        D5 -->|拒绝补充| D1
+                        D6 --> D7[上线后48h稳定期<br>运营每小时检查]:::opsStyle
+                        D7 --> D8{稳定期检查}:::gateStyle
+                        D8 -->|无异常| D9[稳定期结束]:::opsStyle
+                        D8 -->|错误率超基线| D10[触发回滚]:::exceptionStyle
+                        D10 --> D11[执行回滚预案]:::exceptionStyle
+                        D11 --> D12[根因分析]:::exceptionStyle
+                        D9 --> D13[SLO/SLI监控<br>可用性/延迟/错误率]:::opsStyle
+                        D13 --> D14[工单分类处理<br>使用问题/Bug/故障]:::opsStyle
+                        D14 --> D15[数据验证<br>功能使用率/留存]:::pmStyle
+                        D15 --> D16[资源利用率追踪<br>新功能/技术债占比]:::financeStyle
+                        D16 --> D17{反馈判断}:::decisionStyle
+                        D17 -->|新需求| R1[进入下一轮迭代]
+                        D17 -->|Bug| F1[进入修复流程]
+                        D17 -->|技术改进| T1[进入技术债管理]
+                    end
+                    classDef opsStyle fill:#fff8e1,stroke:#ff8f00,color:#000
+                    classDef gateStyle fill:#fff3e0,stroke:#f57c00,color:#000
+                    classDef exceptionStyle fill:#fce4ec,stroke:#d32f2f,color:#000
+                    classDef pmStyle fill:#e1f5fe,stroke:#0288d1,color:#000
+                    classDef financeStyle fill:#fce4ec,stroke:#c62828,color:#000
+                    classDef decisionStyle fill:#f3e5f5,stroke:#7b1fa2,color:#000
+            </pre>
+        </div>
+    </div>
+
+    <!-- 图6: 组织架构 -->
+    <div class="diagram-card" id="diagram-5">
+        <div class="diagram-header"><span>图6：组织架构与决策权体系</span><span class="badge">三层汇报 · 7大冲突决策 · VETO/DECIDE/CONTRIBUTE</span></div>
+        <div class="diagram-body">
+            <pre class="mermaid">
+                flowchart TB
+                    subgraph Org[组织架构与决策权体系]
+                        U[你 / 项目发起人<br>战略决策: 做不做/值不值]:::sponsorStyle
+                        PD[项目总监<br>对你汇报 / 对整体项目负责<br>跨环节裁决 / 资源调配]:::directorStyle
+                        PM[产品经理<br>需求阶段负责人<br>决策: 优先级/范围/用户故事]:::roleStyle
+                        AR[架构师<br>设计阶段负责人<br>决策: 技术栈/架构/选型]:::roleStyle
+                        TL[技术负责人<br>开发阶段负责人<br>决策: 实现方案/技术规范]:::roleStyle
+                        QA[QA负责人<br>测试阶段负责人<br>决策: P0/P1一票否决]:::roleStyle
+                        OP[运营负责人<br>发布阶段负责人<br>决策: 发布时间窗口]:::roleStyle
+                        FN[财务对接人<br>成本全程管控<br>决策: 成本红线/预算审批]:::roleStyle
+                        DEV[开发工程师<br>对技术负责人汇报]:::roleStyle
+                        SEC[安全工程师<br>安全一票否决权<br>可阻止上线]:::roleStyle
+                        UI[UI/UX设计师<br>交互方案决定权<br>视觉风格决策]:::roleStyle
+
+                        U -->|汇报| PD
+                        PD -->|环节管理| PM
+                        PD -->|环节管理| AR
+                        PD -->|环节管理| TL
+                        PD -->|环节管理| QA
+                        PD -->|环节管理| OP
+                        PD -->|环节管理| FN
+                        TL -->|团队管理| DEV
+                        PD -.->|并行协作| SEC
+                        PD -.->|并行协作| UI
+                    end
+                    classDef sponsorStyle fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px,color:#000
+                    classDef directorStyle fill:#e8eaf6,stroke:#3949ab,stroke-width:3px,color:#000
+                    classDef roleStyle fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#000
+            </pre>
+        </div>
+    </div>
+
+    <!-- 图7: 异常处理 -->
+    <div class="diagram-card" id="diagram-6">
+        <div class="diagram-header"><span>图7：异常处理与升级流程</span><span class="badge">5异常类型 · 4级升级路径 · 成本偏差三色预警</span></div>
+        <div class="diagram-body">
+            <pre class="mermaid">
+                flowchart TB
+                    subgraph Exception[异常处理流程]
+                        E1[异常/问题发生]:::exceptionStyle
+                        E2{异常类型判定}:::decisionStyle
+                        E2 -->|需求变更| E3[变更影响评估<br>成本/进度/质量/冲突]:::exceptionStyle
+                        E2 -->|技术故障| E4[技术应急处理<br>热修复/回滚]:::exceptionStyle
+                        E2 -->|质量问题| E5[缺陷根因分析<br>代码/设计/需求/环境]:::exceptionStyle
+                        E2 -->|成本超支| E6[成本偏差预警]:::exceptionStyle
+                        E2 -->|安全漏洞| E7[安全应急响应<br>立即修复+审计]:::exceptionStyle
+
+                        E3 --> E8{变更决策}:::decisionStyle
+                        E8 -->|接受变更| E9[更新需求+计划+成本]
+                        E8 -->|推迟| E10[记录不做清单+重估条件]
+                        E8 -->|拒绝| E11[记录决策理由]
+
+                        E6 --> E12{偏差幅度判定}:::decisionStyle
+                        E12 -->|< 20%| E13[持续监控]:::financeStyle
+                        E12 -->|20-50%| E14[黄牌预警<br>上报项目总监]:::exceptionStyle
+                        E12 -->|> 50%| E15[红牌<br>触发终止评估]:::exceptionStyle
+                    end
+
+                    subgraph Escalation[升级路径]
+                        L1[1. 角色内解决<br>执行者自审修复<br>2次以内]:::decisionStyle
+                        L2[2. 环节负责人介入<br>产品经理/架构师/技术负责人<br>第3次升级]:::decisionStyle
+                        L3[3. 项目总监裁决<br>跨环节协调<br>资源调配/风险决策]:::directorStyle
+                        L4[4. 你/项目发起人<br>最终战略决策<br>继续/暂停/终止]:::sponsorStyle
+                        L1 --> L2 --> L3 --> L4
+                    end
+
+                    E14 --> L3
+                    E15 --> L4
+                    E8 -->|无法决定| L2
+
+                    classDef exceptionStyle fill:#fce4ec,stroke:#d32f2f,color:#000
+                    classDef decisionStyle fill:#f3e5f5,stroke:#7b1fa2,color:#000
+                    classDef financeStyle fill:#fce4ec,stroke:#c62828,color:#000
+                    classDef directorStyle fill:#e8eaf6,stroke:#3949ab,color:#000
+                    classDef sponsorStyle fill:#f3e5f5,stroke:#7b1fa2,color:#000
+            </pre>
+        </div>
+    </div>
+
+    <!-- 图8: 角色泳道图（v2.0新增） -->
+    <div class="diagram-card" id="diagram-7">
+        <div class="diagram-header"><span>图8：角色泳道图——按阶段展示谁做什么</span><span class="badge">6角色 · 8阶段横向流转 · 新增v2.0</span></div>
+        <div class="diagram-body">
+            <pre class="mermaid">
+                flowchart LR
+                    subgraph Lane_PM[产品经理]
+                        direction LR
+                        PM1[需求收集]:::pmStyle
+                        PM2[用户故事]:::pmStyle
+                        PM3[PRD]:::pmStyle
+                    end
+
+                    subgraph Lane_AR[架构师]
+                        AR1[架构设计]:::archStyle
+                        AR2[技术选型]:::archStyle
+                        AR3[ADR]:::archStyle
+                    end
+
+                    subgraph Lane_TL[技术负责人]
+                        TL1[规划]:::tlStyle
+                        TL2[Code Review]:::tlStyle
+                        TL3[技术债]:::tlStyle
+                    end
+
+                    subgraph Lane_DEV[开发工程师]
+                        DEV1[编码]:::devStyle
+                        DEV2[单元测试]:::devStyle
+                    end
+
+                    subgraph Lane_QA[QA]
+                        QA1[测试用例]:::qaStyle
+                        QA2[集成测试]:::qaStyle
+                        QA3[安全扫描]:::qaStyle
+                    end
+
+                    subgraph Lane_OP[运营]
+                        OP1[部署]:::opsStyle
+                        OP2[监控]:::opsStyle
+                        OP3[反馈]:::opsStyle
+                    end
+
+                    PM1 --> PM2 --> PM3
+                    PM3 -.->|传给| AR1
+                    AR1 --> AR2 --> AR3
+                    AR3 -.->|传给| TL1
+                    TL1 --> TL2 --> TL3
+                    TL2 -.->|分配| DEV1
+                    DEV1 --> DEV2
+                    DEV2 -.->|提交测试| QA1
+                    QA1 --> QA2 --> QA3
+                    QA3 -.->|可以发布| OP1
+                    OP1 --> OP2 --> OP3
+
+                    classDef pmStyle fill:#e3f2fd,stroke:#1565c0
+                    classDef archStyle fill:#e8eaf6,stroke:#3949ab
+                    classDef tlStyle fill:#f3e5f5,stroke:#7b1fa2
+                    classDef devStyle fill:#e1f5fe,stroke:#0288d1
+                    classDef qaStyle fill:#e8f5e9,stroke:#388e3c
+                    classDef opsStyle fill:#fff8e1,stroke:#ff8f00
+            </pre>
+        </div>
+    </div>
+
+    <!-- 图9: 质量门禁责任矩阵（v2.0新增） -->
+    <div class="diagram-card" id="diagram-8">
+        <div class="diagram-header"><span>图9：质量门禁责任矩阵</span><span class="badge">8道门禁 · 每道含审批/参与/知情 · 新增v2.0</span></div>
+        <div class="diagram-body">
+            <pre class="mermaid">
+                flowchart TB
+                    subgraph Gate_Matrix[质量门禁责任矩阵]
+
+                        G1{门禁1<br>项目章程}:::gateStyle
+                        G1 --> G1_P{审批: 你}
+                        G1_P --> G1_I[知情: 全员]
+
+                        G2{门禁2<br>PRD评审}:::gateStyle
+                        G2 --> G2_P{审批: 项目总监}
+                        G2_P --> G2_R[参与: PM+架构师+TL]
+                        G2_R --> G2_I[知情: 全队]
+
+                        G3{门禁3<br>架构评审}:::gateStyle
+                        G3 --> G3_P{审批: 项目总监}
+                        G3_P --> G3_R[参与: 架构师+TL+安全]
+                        G3_R --> G3_I[知情: 全队]
+
+                        G4{门禁4<br>规划审批}:::gateStyle
+                        G4 --> G4_P{审批: 你}
+                        G4_P --> G4_R[参与: PM+TL+财务]
+                        G4_R --> G4_I[知情: 全员]
+
+                        G5{门禁5<br>设计评审}:::gateStyle
+                        G5 --> G5_P{审批: 技术负责人}
+                        G5_P --> G5_R[参与: 开发+QA]
+                        G5_R --> G5_I[知情: 全队]
+
+                        G6{门禁6<br>代码审查}:::gateStyle
+                        G6 --> G6_P{审批: 技术负责人}
+                        G6_P --> G6_R[参与: 至少1名开发]
+                        G6_R --> G6_I[知情: 提交者+审查者]
+
+                        G7{门禁7<br>测试退出}:::gateStyle
+                        G7 --> G7_P{审批: QA负责人}
+                        G7_P --> G7_R[参与: 开发+PM]
+                        G7_R --> G7_I[知情: 全队]
+
+                        G8{门禁8<br>发布审批}:::gateStyle
+                        G8 --> G8_P{审批: 项目总监+你}
+                        G8_P --> G8_R[参与: 运营+QA+TL]
+                        G8_R --> G8_I[知情: 全员]
+
+                    end
+
+                    classDef gateStyle fill:#fff3e0,stroke:#f57c00
+            </pre>
+        </div>
+    </div>
+
+    <!-- 图10: 模型选择决策树（v2.0新增） -->
+    <div class="diagram-card" id="diagram-9">
+        <div class="diagram-header"><span>图10：项目实施模型选择决策树</span><span class="badge">4维度 · L/S/R三级 · 新增v2.0</span></div>
+        <div class="diagram-body">
+            <pre class="mermaid">
+                flowchart TB
+                    Q1{涉及资金交易<br>或用户敏感数据？}:::decisionStyle
+                    Q1 -->|是| Q1_1{受金融/医疗<br>合规监管？}:::decisionStyle
+                    Q1_1 -->|是| R[模型-R: 严谨]:::resultR
+                    Q1_1 -->|否| Q2
+
+                    Q1 -->|否| Q2{团队规模？}:::decisionStyle
+
+                    Q2 -->|1-3人| L[模型-L: 轻量]:::resultL
+                    Q2 -->|4-9人| Q3
+                    Q2 -->|10-25人| S[模型-S: 标准]:::resultS
+                    Q2 -->|25+人| R
+
+                    Q3{产品给谁用？}:::decisionStyle
+                    Q3 -->|内部团队| L
+                    Q3 -->|外部客户| S
+                    Q3 -->|公开市场| Q4
+                    Q3 -->|平台/生态| S
+
+                    Q4{当前阶段？}:::decisionStyle
+                    Q4 -->|验证MVP| L
+                    Q4 -->|已有用户| S
+                    Q4 -->|规模扩张| R
+
+                    classDef decisionStyle fill:#f3e5f5,stroke:#7b1fa2
+                    classDef resultL fill:#e8f5e9,stroke:#388e3c,stroke-width:3px
+                    classDef resultS fill:#e3f2fd,stroke:#1565c0,stroke-width:3px
+                    classDef resultR fill:#fce4ec,stroke:#d32f2f,stroke-width:3px
+            </pre>
+        </div>
+    </div>
+
+    <!-- 图11: 常见问题决策树（v2.0新增） -->
+    <div class="diagram-card" id="diagram-10">
+        <div class="diagram-header"><span>图11：常见问题决策树</span><span class="badge">需求变更 · Bug优先级 · 发布决策 · 技术债 · 新增v2.0</span></div>
+        <div class="diagram-body">
+            <pre class="mermaid">
+                flowchart TB
+                    subgraph Decisions[常见决策树]
+
+                        DQ1{需求变更}:::dQStyle
+                        DQ1 -->|不影响进度| D1[接受变更<br>更新Backlog]:::dAStyle
+                        DQ1 -->|影响进度| D1_1{影响范围？}:::dQStyle
+                        D1_1 -->|<1天| D1_1a[评估后纳入当前Sprint]:::dAStyle
+                        D1_1 -->|1-3天| D1_1b[推至下个Sprint]:::dAStyle
+                        D1_1 -->|>3天| D1_1c[提交变更控制<br>重新规划]:::dAStyle
+
+                        DQ2{Bug优先级判定}:::dQStyle
+                        DQ2 -->|阻塞流程/P0| D2[立即修复<br>中断当前工作]:::dAStyle
+                        DQ2 -->|严重/P1| D2_1{是否有规避方式？}:::dQStyle
+                        D2_1 -->|有| D2_1a[记录+规避<br>下个Sprint修复]:::dAStyle
+                        D2_1 -->|无| D2_1b[当前Sprint修复]:::dAStyle
+                        DQ2 -->|一般/P2| D2_2[进入Backlog<br>按优先级排队]:::dAStyle
+                        DQ2 -->|轻微/P3| D2_3[记录<br>有空再修]:::dAStyle
+
+                        DQ3{可以发布吗？}:::dQStyle
+                        DQ3 -->|P0/P1未修复| D3[不能发<br>继续修复]:::dAStyle
+                        DQ3 -->|所有P0/P1已修复| D3_1{测试通过？}:::dQStyle
+                        D3_1 -->|全部通过| D3_1a[可以发布]:::dAStyle
+                        D3_1 -->|部分未通过| D3_1b[评估影响<br>决定是否推迟]:::dAStyle
+
+                        DQ4{技术债处理}:::dQStyle
+                        DQ4 -->|当前Sprint<br>空闲期| D4[挑选高优先级债<br>立即偿还]:::dAStyle
+                        DQ4 -->|新功能依赖| D4_1[优先还债<br>再开发新功能]:::dAStyle
+                        DQ4 -->|债务积累过多| D4_2[设立专门Sprint<br>集中清理]:::dAStyle
+
+                    end
+
+                    classDef dQStyle fill:#f3e5f5,stroke:#7b1fa2
+                    classDef dAStyle fill:#e8f5e9,stroke:#388e3c
+            </pre>
+        </div>
+    </div>
+
+    <div class="footer">
+        基于 软件开发项目流程梳理 v4.0 生成 · Sisyphus · 2026-06-24<br>
+        打开浏览器开发者工具(Ctrl+Shift+I)可截图保存为PNG
+    </div>
+</div>
+
+<script>
+    mermaid.initialize({ 
+        startOnLoad: true, 
+        theme: 'default',
+        flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+        securityLevel: 'loose'
+    });
+
+    function scrollToDiagram(index) {
+        const el = document.getElementById('diagram-' + index);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.nav-btn')[index].classList.add('active');
+    }
+
+    // 渲染完成后调整
+    setTimeout(() => {
+        document.querySelectorAll('.mermaid svg').forEach(svg => {
+            svg.style.maxWidth = '100%';
+            svg.style.height = 'auto';
+        });
+    }, 2000);
+</script>
+</body>
+</html>

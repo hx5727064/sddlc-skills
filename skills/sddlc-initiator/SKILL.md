@@ -26,7 +26,7 @@ metadata:
 - 确保裁剪方案与项目特征精确匹配
 
 ### 你的任务
-完成6步项目启动流程，输出项目章程文档。
+完成7步项目启动流程，输出项目章程文档。
 
 ---
 
@@ -128,7 +128,151 @@ AI使用经验:  □ 新手  □ 有一定经验  □ 成熟AI团队
 
 ---
 
-## Step 5: 生成项目启动计划
+## Step 5: 项目脚手架搭建 (Project Scaffolding)
+
+> **关键原则**：基础设施不是"做完功能再补的"，是启动第一天就必须建立的。本步骤防止最常见的基础设施缺失问题（无版本控制、无.gitignore、无package管理）。
+
+在生成章程之前，先在本地建立项目的物理基础设施：
+
+### 5.1 版本控制初始化
+
+```
+所有模型必须执行（这是不可裁剪的基线）:
+
+  □ git init          ← 初始化仓库
+  □ git add .         ← 首次暂存
+  □ git commit -m     ← 首次提交（初始项目骨架）
+  □ 远程仓库已配置    ← 关联GitHub/GitLab（如适用）
+```
+
+> **为什么不跳过？** 无版本控制的项目无法追溯变更历史、无法回滚、无法协作。历史推演项目的例子就暴露了这一点：项目产出了大量代码和文档，但没有任何版本历史。
+
+### 5.2 工程卫生文件
+
+```
+所有模型必须执行:
+
+  □ .gitignore 已创建（至少排除 node_modules/, .env, dist/, .DS_Store）
+  □ .editorconfig 已创建（统一缩进风格）
+  □ README.md 已创建（一句话项目描述+启动方式）
+```
+
+模板 `.gitignore` 输出示例：
+
+```
+# 依赖
+node_modules/
+vendor/
+.pnp
+.pnp.js
+
+# 构建输出
+dist/
+build/
+*.tsbuildinfo
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+npm-debug.log*
+```
+
+### 5.3 项目目录结构落地
+
+根据 Step 2 产生的项目画像和架构设计预期的目录结构，在文件系统上创建：
+
+```
+# 示例：技术项目的标准目录结构
+project-root/
+├── src/
+│   ├── core/          # 核心业务逻辑
+│   ├── ui/            # 界面层
+│   ├── data/          # 数据文件
+│   └── simulation/    # 模拟引擎（按架构设计填充空模块）
+├── tests/             # 测试目录（⚠️强制：即使空目录也要创建）
+├── docs/
+│   ├── architecture/
+│   ├── planning/
+│   ├── requirements/
+│   ├── quality-gates/  # ⚠️ 质量门禁报告存放处
+│   ├── testing/
+│   └── ai/
+├── .gitignore
+├── .editorconfig
+├── README.md
+└── package.json / pyproject.toml / Cargo.toml
+```
+
+> **关键要求**：如果架构设计（C4）中指定了某模块，但实现未开始时，**必须**创建对应空目录并放置 `.gitkeep` 文件。这确保「设计了的模块=可看见的空目录」而非「设计在文档里，实际不存在」。
+
+### 5.4 包管理器与构建工具初始化
+
+```
+  □ 包管理器初始化（npm init / poetry init / cargo init）
+  □ 构建工具配置（vite / webpack / tsc --init）
+  □ 代码格式化工具配置（Prettier / Ruff / Black）
+  □ lint工具配置（ESLint / Pylint / Clippy）
+  □ 测试框架声明（vitest / pytest / cargo test — 作为devDependency）
+```
+
+### 5.5 最后输出：项目健康检查清单
+
+将以上所有检查项输出为一个可执行的 **`project-health-checklist.md`** 文件，保存到项目根目录。这个清单在后续每个阶段交接时必须重新执行一次。
+
+```markdown
+# 项目健康检查清单
+> 每次阶段交接前，重新执行此清单。任何一项 ❌ 必须修复后才能进入下一阶段。
+
+## 版本控制
+- [ ] Git仓库已初始化
+- [ ] 有首次提交
+- [ ] .gitignore 存在且覆盖 node_modules/ / .env / dist/
+
+## 项目结构
+- [ ] 架构设计中所有模块有对应目录（含空目录+.gitkeep）
+- [ ] 测试目录存在（即使为空）
+- [ ] docs/quality-gates/ 目录存在
+
+## 工具链
+- [ ] 包管理器已初始化
+- [ ] 构建可运行（npm run build / other）
+- [ ] 代码格式化工具已配置
+- [ ] 测试可执行（npm test / other → 至少返回框架版本）
+
+## 文档
+- [ ] README.md 存在且有基本说明
+- [ ] 项目章程已创建
+```
+
+### 5.6 不可裁剪规则总结
+
+```
+规则        | 适用模型 | 违反后果
+------------|---------|---------
+必须有版本控制 | L/S/R   | 无法追溯变更、无法回滚
+必须有.gitignore | L/S/R | 敏感文件泄露风险
+必须有测试目录 | L/S/R   | 测试永远"明天再写"
+架构模块须有目录 | L/S/R | 设计=文档空谈，模块被遗忘
+每个阶段交接前必须执行健康检查 | L/S/R | 问题积累到最后一并爆发
+```
+
+---
+
+## Step 6: 生成项目启动计划
 
 输出 **项目章程**（保存为 `project-charter.md` 到项目根目录）：
 
@@ -177,7 +321,7 @@ AI使用经验:  □ 新手  □ 有一定经验  □ 成熟AI团队
 
 ---
 
-## Step 6: 启动第一个阶段
+## Step 7: 启动第一个阶段
 
 根据阶段顺序，调用对应的阶段技能：
 
@@ -206,4 +350,4 @@ Phase 8: sddlc-retrospective → 复盘与改进
 
 - **sddlc-ai-crew**: AI角色配置与责任链（本技能在Step 3调用）
 - **sddlc-quality-gate**: 阶段门禁标准（本技能在Step 4调用）
-- **sddlc-requirement**: 需求阶段（本技能在Step 6调用）
+- **sddlc-requirement**: 需求阶段（本技能在Step 7调用）

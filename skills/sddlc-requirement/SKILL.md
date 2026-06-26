@@ -198,17 +198,76 @@ Then 系统提示"该邮箱已注册"并拒绝创建
 
 ---
 
+## Step 7: 阶段完成验证 (Phase Completion)
+
+> 本步骤确保需求阶段的所有交付物实际存在且通过质量检查，然后才进入下一阶段。
+
+### 7.1 项目健康检查（引用 sddlc-initiator Step 5.5）
+
+```
+□ project-health-checklist.md 中的所有项为 ✅（或已记录例外）
+  重点关注: Git仓库已初始化、.gitignore存在、测试目录存在
+```
+
+### 7.2 交付物物理检查
+
+```
+□ docs/requirements/prd.md 文件存在且非空
+□ docs/requirements/acceptance-criteria.md 文件存在且非空
+□ (S/R) docs/requirements/user-persona.md 存在
+□ (R) docs/requirements/roi-analysis.md 存在（如适用）
+□ (S/R) docs/requirements/wont-do.md 存在
+```
+
+### 7.3 调用质量门禁
+
+调用 **sddlc-quality-gate** 执行"阶段1：需求→规划"的门禁检查：
+
+```
+检查项                    L     S     R
+──────────────────────────────────────────
+P0需求有验收标准           ✅    ✅    ✅
+干系人已确认需求列表       ✅    ✅    ✅
+需求优先级已排定           ❌    ✅    ✅
+用户画像已建立             ❌    ✅    ✅
+```
+
+### 7.4 归档门禁报告
+
+门禁结果必须写入文件系统：
+
+```
+文件: docs/quality-gates/gate-requirement-[YYYY-MM-DD].md
+内容: 门禁检查结果（通过/有条件通过/不通过 + 例外清单）
+```
+
+> ⚠️ **如果没有门禁报告文件，本阶段不算完成。** 下一阶段（sddlc-planning）不能在无门禁报告的情况下启动。
+
+### 7.5 检查清单
+
+```
+□ 所有P0需求的验收标准已定义
+□ 干系人已确认需求列表
+□ 交付物文件已物理验证存在
+□ 项目健康检查已执行
+□ 门禁检查已执行且报告已归档到 docs/quality-gates/
+□ 阶段交接消息已准备完毕
+```
+
+---
+
 ## 输入 / 输出
 
 | 维度 | 内容 |
 |------|------|
 | **输入** | 项目章程（来自 sddlc-initiator）+ 用户需求说明 |
 | **输出** | PRD文档、验收标准、用户画像（按模型裁剪） |
-| **阶段交接** | 结构化交接消息 → sddlc-planning |
+| **阶段交接** | 结构化交接消息 → sddlc-planning（含门禁报告） |
 | **参考文档** | `doc/1-软件开发完整流程.md` §第一阶段 §第二阶段 + `doc/3-AI协作指南.md` §阶段一 |
 
 ## 相关技能
 
-- **sddlc-quality-gate**: 获取本阶段门禁检查完整清单
+- **sddlc-quality-gate**: 获取本阶段门禁检查完整清单（Step 7.3调用）
 - **sddlc-templates**: 获取PRD/验收标准模板
 - **sddlc-ai-crew**: 如果使用AI辅助需求分析，需先配置AI角色
+- **sddlc-initiator**: 项目健康检查清单（Step 7.1引用）

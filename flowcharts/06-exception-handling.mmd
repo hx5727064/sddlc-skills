@@ -1,0 +1,47 @@
+%%{init:{'flowchart':{'htmlLabels':true}}}%%
+flowchart TB
+    subgraph Exception[异常处理流程]
+        direction TB
+        E1[异常发生]:::exceptionStyle
+        E2{异常类型}:::decisionStyle
+        E2 -->|需求变更| E3[变更影响评估]:::exceptionStyle
+        E2 -->|技术故障| E4[技术应急处理]:::exceptionStyle
+        E2 -->|质量问题| E5[缺陷根因分析]:::exceptionStyle
+        E2 -->|成本超支| E6[成本偏差预警]:::exceptionStyle
+        E2 -->|安全漏洞| E7[安全应急响应]:::exceptionStyle
+        
+        E3 --> E8{决策}:::decisionStyle
+        E8 -->|接受变更| E9[更新需求+计划]
+        E8 -->|推迟| E10[记录不做清单]
+        E8 -->|拒绝| E11[记录决策理由]
+        
+        E4 --> E12[执行回滚/热修复]
+        E12 --> E13[复盘+补充测试]
+        
+        E5 --> E14[根因归类]
+        E14 --> E15[系统改进: 更新测试/规范]
+        
+        E6 --> E16{偏差幅度}:::decisionStyle
+        E16 -->|<20%| E17[持续监控]
+        E16 -->|20-50%| E18[黄牌预警: 上报项目总监]
+        E16 -->|>50%| E19[红牌: 触发终止评估]
+        
+        E7 --> E20[立即修复+安全审查]
+        E20 --> E21[更新依赖策略]
+    end
+
+    subgraph Escalation[升级路径]
+        direction TB
+        L1[角色内解决<br>2次以内]:::decisionStyle
+        L2[环节负责人介入]:::decisionStyle
+        L3[项目总监裁决]:::roleStyle
+        L4[你/项目发起人<br>最终决策]:::roleStyle
+        
+        E18 --> L3
+        E19 --> L4
+        E8 -->|无法决定| L3
+    end
+
+    classDef exceptionStyle fill:#fce4ec,stroke:#d32f2f,color:#000
+    classDef decisionStyle fill:#f3e5f5,stroke:#7b1fa2,color:#000
+    classDef roleStyle fill:#e8f5e9,stroke:#388e3c,color:#000

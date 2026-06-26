@@ -1,0 +1,49 @@
+%%{init:{'flowchart':{'htmlLabels':true}}}%%
+flowchart TB
+    subgraph Phase3_4[阶段3-4: 架构设计与详细设计]
+        direction TB
+        B1[架构原则定义]:::archStyle
+        B2[技术选型决策矩阵]:::archStyle
+        B3[ADR记录]:::archStyle
+        B4[C4模型架构图]:::archStyle
+        B5[数据模型ERD]:::archStyle
+        B6[API规范OpenAPI]:::archStyle
+        B7[非功能需求量化]:::archStyle
+        B8[安全架构评审]:::secStyle
+        B9[依赖管理策略]:::archStyle
+        B10[统一错误码规范]:::archStyle
+        B11[数据库迁移策略]:::archStyle
+        B12{质量门禁: 设计评审}:::gateStyle
+
+        B1 --> B2 --> B3 --> B4
+        B4 --> B5 --> B6
+        B5 --> B7
+        B7 --> B8
+        B8 --> B9
+        B9 --> B10
+        B10 --> B11
+        B11 --> B12
+        B12 -->|通过| B13[成本估算]:::financeStyle
+        B12 -->|退回| B2
+        B13 --> B14[WBS工作分解]:::phaseStyle
+        B14 --> B15[风险登记册]:::phaseStyle
+        B15 --> G2{门禁2: 规划审批}:::gateStyle
+    end
+
+    subgraph Roles2[角色分工]
+        R2_ARCH[架构师: 技术决策]:::roleStyle
+        R2_PM[产品经理: 确认需求]:::roleStyle
+        R2_FIN[财务: 成本审批]:::roleStyle
+        R2_DIR[项目总监: 门禁审批]:::roleStyle
+        R2_SEC[安全工程师: 安全评审]:::roleStyle
+    end
+
+    G2 -->|通过| Phase5_6
+    G2 -->|退回| B1
+
+    classDef phaseStyle fill:#e1f5fe,stroke:#0288d1,color:#000
+    classDef archStyle fill:#e8eaf6,stroke:#3949ab,color:#000
+    classDef gateStyle fill:#fff3e0,stroke:#f57c00,color:#000
+    classDef roleStyle fill:#e8f5e9,stroke:#388e3c,color:#000
+    classDef secStyle fill:#fce4ec,stroke:#c62828,color:#000
+    classDef financeStyle fill:#fce4ec,stroke:#c62828,color:#000

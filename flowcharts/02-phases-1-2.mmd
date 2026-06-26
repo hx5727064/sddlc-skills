@@ -1,0 +1,49 @@
+%%{init:{'flowchart':{'htmlLabels':true}}}%%
+flowchart TB
+    subgraph Phase1_2[阶段1-2: 需求分析与规划]
+        direction TB
+        A1[原始需求收集]:::phaseStyle
+        A2[用户画像定义]:::phaseStyle
+        A3[编写用户故事]:::phaseStyle
+        A4[MoSCoW优先级排序]:::phaseStyle
+        A5[RICE评分]:::phaseStyle
+        A6[ROI评估]:::financeStyle
+        A7[不做清单记录]:::phaseStyle
+        A8{质量门禁: PRD评审}:::gateStyle
+        A9[发布说明初稿]:::opsStyle
+        A10[运营就绪检查]:::opsStyle
+
+        A1 --> A2
+        A2 --> A3
+        A3 --> A4
+        A4 --> A5
+        A5 --> A6
+        A6 --> A7
+        A7 --> A8
+        A8 -->|通过| A9
+        A8 -->|退回| A3
+        A9 --> A10
+    end
+
+    subgraph Roles1[角色分工]
+        R1_PM[产品经理: 负责需求]:::roleStyle
+        R1_FIN[财务: ROI评估]:::roleStyle
+        R1_OPS[运营: 发布就绪]:::roleStyle
+        R1_DIR[项目总监: 门禁审批]:::roleStyle
+    end
+
+    subgraph AI1[AI协作点]
+        AI_HELP[AI辅助: 用户故事生成<br>验收标准编写<br>ROI数据搜集]:::aiStyle
+    end
+
+    A10 --> G1{门禁1: 项目总监审批}:::gateStyle
+    G1 -->|通过| Phase3_4
+    G1 -->|退回| A3
+
+    classDef phaseStyle fill:#e1f5fe,stroke:#0288d1,color:#000
+    classDef gateStyle fill:#fff3e0,stroke:#f57c00,color:#000
+    classDef roleStyle fill:#e8f5e9,stroke:#388e3c,color:#000
+    classDef aiStyle fill:#e0f7fa,stroke:#00acc1,color:#000
+    classDef opsStyle fill:#fff8e1,stroke:#ff8f00,color:#000
+    classDef financeStyle fill:#fce4ec,stroke:#c62828,color:#000
+    classDef exceptionStyle fill:#fce4ec,stroke:#d32f2f,color:#000

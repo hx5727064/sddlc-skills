@@ -1,0 +1,45 @@
+%%{init:{'flowchart':{'htmlLabels':true}}}%%
+flowchart TB
+    subgraph Phase5_6[阶段5-6: 迭代开发与测试]
+        direction TB
+        C1[Sprint规划]:::devStyle
+        C2{委托等级判定}:::aiStyle
+        C2 -->|AUTO-FULL| C3[AI直接生成<br>样板代码]:::aiStyle
+        C2 -->|COLLAB-PROPOSE| C4[AI出方案<br>人确认后执行]:::aiStyle
+        C2 -->|COLLAB-ADVISE| C5[AI出多方案<br>人决策]:::aiStyle
+        C2 -->|HUMAN-LED| C6[人主导<br>AI辅助]:::aiStyle
+        C3 --> C7[代码审查CR]:::devStyle
+        C4 --> C7
+        C5 --> C7
+        C6 --> C7
+        C7 --> C8[AI代码专项检查]:::aiStyle
+        C8 --> C9[架构审查<br>触发条件检查]:::archStyle
+        C9 --> C10[技术债记录]:::devStyle
+        C10 --> C11[CI流水线]:::devStyle
+        C11 --> C12[单元测试]:::qaStyle
+        C12 --> C13[集成测试]:::qaStyle
+        
+        C13 --> C14[测试用例评审]:::qaStyle
+        C14 --> C15[缺陷管理+根因分析]:::qaStyle
+        C15 --> C16[安全扫描]:::secStyle
+        C16 --> C17[测试退出标准检查]:::qaStyle
+        C17 --> G3{门禁3: QA审批}:::gateStyle
+    end
+
+    subgraph Roles3[角色分工]
+        R3_DEV[技术负责人: 开发管理]:::roleStyle
+        R3_QA[QA: 质量门禁]:::roleStyle
+        R3_ARCH[架构师: 架构审查]:::roleStyle
+        R3_DIR[项目总监: 里程碑检查]:::roleStyle
+    end
+
+    G3 -->|通过| Phase7_8
+    G3 -->|P0/P1未修复| C15
+
+    classDef devStyle fill:#e1f5fe,stroke:#0288d1,color:#000
+    classDef qaStyle fill:#e8f5e9,stroke:#388e3c,color:#000
+    classDef gateStyle fill:#fff3e0,stroke:#f57c00,color:#000
+    classDef aiStyle fill:#e0f7fa,stroke:#00acc1,color:#000
+    classDef archStyle fill:#e8eaf6,stroke:#3949ab,color:#000
+    classDef secStyle fill:#fce4ec,stroke:#c62828,color:#000
+    classDef roleStyle fill:#e8f5e9,stroke:#388e3c,color:#000

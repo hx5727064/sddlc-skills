@@ -1,0 +1,55 @@
+flowchart LR
+    subgraph Lane_PM[产品经理]
+        direction LR
+        PM1[需求收集]:::pmStyle
+        PM2[用户故事]:::pmStyle
+        PM3[PRD]:::pmStyle
+    end
+
+    subgraph Lane_AR[架构师]
+        AR1[架构设计]:::archStyle
+        AR2[技术选型]:::archStyle
+        AR3[ADR]:::archStyle
+    end
+
+    subgraph Lane_TL[技术负责人]
+        TL1[规划]:::tlStyle
+        TL2[Code Review]:::tlStyle
+        TL3[技术债]:::tlStyle
+    end
+
+    subgraph Lane_DEV[开发工程师]
+        DEV1[编码]:::devStyle
+        DEV2[单元测试]:::devStyle
+    end
+
+    subgraph Lane_QA[QA]
+        QA1[测试用例]:::qaStyle
+        QA2[集成测试]:::qaStyle
+        QA3[安全扫描]:::qaStyle
+    end
+
+    subgraph Lane_OP[运营]
+        OP1[部署]:::opsStyle
+        OP2[监控]:::opsStyle
+        OP3[反馈]:::opsStyle
+    end
+
+    PM1 --> PM2 --> PM3
+    PM3 -.->|传给| AR1
+    AR1 --> AR2 --> AR3
+    AR3 -.->|传给| TL1
+    TL1 --> TL2 --> TL3
+    TL2 -.->|分配| DEV1
+    DEV1 --> DEV2
+    DEV2 -.->|提交测试| QA1
+    QA1 --> QA2 --> QA3
+    QA3 -.->|可以发布| OP1
+    OP1 --> OP2 --> OP3
+
+    classDef pmStyle fill:#e3f2fd,stroke:#1565c0
+    classDef archStyle fill:#e8eaf6,stroke:#3949ab
+    classDef tlStyle fill:#f3e5f5,stroke:#7b1fa2
+    classDef devStyle fill:#e1f5fe,stroke:#0288d1
+    classDef qaStyle fill:#e8f5e9,stroke:#388e3c
+    classDef opsStyle fill:#fff8e1,stroke:#ff8f00
