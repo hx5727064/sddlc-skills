@@ -4,12 +4,24 @@ description: "SDDLC迭代开发阶段技能：Sprint管理、代码规范、Git�
 license: MIT
 compatibility: opencode
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   domain: development
   triggers: 开发阶段, Sprint, 迭代开发, Code Review, AI协作, CI/CD, development phase, sprint
   role: specialist
   scope: implementation
   related-skills: sddlc-architecture, sddlc-testing, sddlc-quality-gate, sddlc-ai-crew
+  changelog:
+    - version: "2.0.0"
+      date: "2026-07-17"
+      changes:
+        - "新增 §4.1 分支隔离规则（环境版本互不干扰）"
+        - "新增 §4.2 版本备份规则（tag+release分支）"
+        - "新增 §4.3 发布评审流程（SDDLC门禁）"
+        - "新增 §4.4 环境特定规则（各环境允许/禁止变更）"
+        - "新增 §4.5 文档同步规则（各阶段文档更新要求）"
+        - "新增 §4.6 回滚与恢复规则（hotfix/tag回退/分支回滚）"
+        - "新增 §4.7 文档版本环境隔离（各环境文档独立维护）"
+      source: "历史推演项目Sprint 65经验"
 ---
 
 # SDDLC 迭代开发阶段技能 (Development Phase)
@@ -173,6 +185,347 @@ PR提交 → 自审(5min) → 同伴审查(30min) → 架构审查(60min,关键�
 代码提交 → Lint → 单元测试 → 构建 → 集成测试 → 安全扫描 → 制品打包
   失败↓    失败↓   失败↓     失败↓   失败↓      失败↓      成功→归档
   返回     返回     返回     返回     返回      返回
+```
+
+---
+
+### §4.1 分支隔离规则（环境版本互不干扰）
+
+> **实际项目教训**：历史推演项目有3个长期分支（main/develop/miniprogram），但AGENTS.md没有明确各分支允许什么操作、禁止什么操作。导致在miniprogram分支修改了main的版本号，污染了生产环境版本管理。
+
+#### Git Flow分支定义
+
+| 分支 | 用途 | 保护级别 |
+|------|------|----------|
+| `main` | **生产版本** — 已发布、可运行的稳定代码 | 🔒 只接受 release/hotfix 合并 |
+| `develop` | **开发版本** — 下一版本的集成分支 | 🔒 仅接受 PR |
+| `miniprogram` | **小程序开发** — 长期特性分支 | 独立开发线 |
+| `release/*` | **测试版本** — 冻结功能，跑全量测试 | 测试通过才合入 main |
+| `hotfix/*` | **热修复** — 生产紧急修复 | 修完同时合入 main + develop |
+
+#### 分支操作限制
+
+```
+各分支允许的操作:
+  main:
+    ✅ 合并 release/* 或 hotfix/*
+    ✅ 打 tag (vX.Y.Z)
+    ❌ 直接 push 代码
+    ❌ 新增功能
+    ❌ 重构代码
+
+  develop:
+    ✅ 合并 feature/*
+    ✅ 合并 miniprogram（经PR）
+    ❌ 直接 push（必须走 PR）
+    ❌ 合并到 main（必须通过 release）
+
+  miniprogram:
+    ✅ 独立开发小程序功能
+    ✅ 合并到 develop（经PR）
+    ❌ 直接修改 main 分支
+    ❌ 影响生产版本号
+
+  release/*:
+    ✅ 修 Bug（不改功能）
+    ✅ 更新文档
+    ❌ 新增功能
+    ❌ 重大重构
+
+  hotfix/*:
+    ✅ 修生产 Bug
+    ❌ 新增功能
+    ❌ 重构
+```
+
+#### 环境-分支映射
+
+```
+本地开发  → develop 分支
+小程序    → miniprogram 分支
+测试环境  → release/vX.Y.Z 分支
+生产环境  → main 分支（tag: vX.Y.Z）
+```
+
+---
+
+### §4.2 版本备份规则（每次发布必须备份）
+
+> **实际项目教训**：发布到生产后，如果没有备份，回滚只能靠 `git reflog` 找丢失的commit。tag+release分支确保任何时候都能回退。
+
+#### 发布前必须做的事
+
+```
+□ 打 tag: git tag v{major}.{minor}.{patch}
+□ 标注变更摘要: git tag -a v1.0.0 -m "发布说明"
+□ 推送 tag: git push origin v{major}.{minor}.{patch}
+□ 创建 release 分支: git checkout -b release/v{version}
+□ 在 release 分支跑全量测试
+□ 测试通过后合入 main
+□ main 合入后打 tag: git tag v{version}
+```
+
+#### 版本号规范
+
+```
+格式: v{major}.{minor}.{patch}
+
+major: 重大功能变更、不兼容修改
+minor: 新增功能、向下兼容
+patch: Bug修复、紧急修复
+
+示例:
+  v1.0.0 — 初始发布
+  v1.1.0 — 新增"推演数据看板"
+  v1.0.1 — 修复推演超时Bug
+```
+
+#### 回退机制
+
+```
+如需回退到某版本:
+  1. git checkout v1.0.0  # 直接checkout tag
+  2. 或 git checkout release/v1.0.0  # 从release分支恢复
+  3. 创建 hotfix 分支修复问题
+  4. 重新发布
+```
+
+---
+
+### §4.3 发布评审流程（SDDLC门禁）
+
+> 每次发布必须通过门禁检查，确保发布物质量达标。
+
+#### 门禁检查点
+
+```
+feature → develop:
+  □ 代码自检通过
+  □ CI流水线绿色
+  □ Code Review完成
+
+develop → release:
+  □ 功能冻结
+  □ 全量测试通过
+  □ 构建验证成功
+
+release → main:
+  □ release分支跑通
+  □ 文档更新完成
+  □ tag已打好
+
+hotfix → main:
+  □ Bug已修复
+  □ main和develop都合入
+  □ 回归测试通过
+```
+
+#### 门禁报告模板
+
+```markdown
+# 发布门禁报告: v{version}
+
+## 基本信息
+- 版本: v{version}
+- 分支: release/v{version} → main
+- 检查日期: [日期]
+- 审查人: [角色]
+
+## 门禁检查结果
+- 代码质量: ✅/❌
+- 测试通过: ✅/❌
+- 文档完整: ✅/❌
+- 安全扫描: ✅/❌
+
+## 结论
+[通过 / 有条件通过 / 不通过]
+```
+
+---
+
+### §4.4 环境特定规则（各环境允许/禁止变更）
+
+> 不同环境有不同的稳定性要求，变更规则必须明确。
+
+| 环境 | 允许变更 | 禁止变更 |
+|------|----------|----------|
+| **main (生产)** | 紧急hotfix | 新功能、重构、数据结构变更 |
+| **develop (开发)** | 新功能、重构、优化 | 直接push（必须走PR/合并） |
+| **release/* (测试)** | Bug修复、测试用例 | 新功能、破坏性变更 |
+| **miniprogram (小程序)** | 小程序相关开发 | 主项目core逻辑 |
+
+#### 各环境文档要求
+
+```
+main:
+  □ CHANGELOG.md 已更新
+  □ VERSION.md 已更新
+  □ 交接文档已更新
+  □ AGENTS.md 版本历史已更新
+
+develop:
+  □ Sprint计划已更新
+  □ 任务进度已更新
+  □ 阻塞项已记录
+
+release:
+  □ 测试报告已生成
+  □ 已知问题已记录
+  □ 回滚方案已准备
+```
+
+---
+
+### §4.5 文档同步规则（各阶段文档更新要求）
+
+> **实际项目教训**：代码已发布到v5.7.2，但交接文档还停留在v5.6.0，版本历史混乱。
+
+#### 文档更新时机
+
+```
+每个版本发布:
+  □ CHANGELOG.md — 添加新版本变更记录
+  □ VERSION.md — 更新版本号和发布日期
+  □ 交接文档 — 更新最新进度
+  □ AGENTS.md — 更新版本历史
+
+每个Sprint完成:
+  □ 交接文档 — 更新Sprint结果
+  □ AGENTS.md — 更新迭代规划
+
+每次Bug修复:
+  □ 交接文档 — 添加变更记录
+  □ CHANGELOG.md — 添加修复条目
+```
+
+#### 文档版本检查
+
+```
+检查命令:
+  git log --oneline -10  # 查看最近10个commit
+  grep -r "v[0-9]" docs/  # 搜索版本号引用
+
+检查项:
+  □ 文档中的版本号与实际版本一致
+  □ 交接文档日期是最新的
+  □ CHANGELOG条目与git commit对应
+```
+
+---
+
+### §4.6 回滚与恢复规则
+
+> 回滚是发布流程的安全网，必须预演过才能上线。
+
+#### 回滚触发条件
+
+```
+必须立即回滚:
+  1. 生产环境崩溃
+  2. 数据丢失或损坏
+  3. 安全漏洞被利用
+  4. 核心功能完全不可用
+
+评估后决定:
+  1. 性能严重下降（>50%）
+  2. 非核心功能异常
+  3. UI/UX严重问题
+```
+
+#### 回滚操作流程
+
+```
+方案A: hotfix修复（推荐）
+  1. 从main切 hotfix/vX.Y.Z 分支
+  2. 修复Bug
+  3. 同时合入 main + develop
+  4. 重新发布
+
+方案B: 版本回退
+  1. git checkout v{上一版本}
+  2. 创建 hotfix 分支
+  3. 修复并发布
+
+方案C: 数据恢复
+  1. 从最近的 tag 恢复
+  2. 检查 git log 找到安全点
+  3. git reset --hard {commit-hash}
+```
+
+#### 回滚后必须做
+
+```
+□ 验证回滚成功
+□ 通知相关人员
+□ 记录回滚原因
+□ 创建Bug修复任务
+□ 更新交接文档
+```
+
+---
+
+### §4.7 文档版本环境隔离（各环境文档独立维护）
+
+> **实际项目教训**：多环境分支（main/develop/miniprogram）共享同一套文档，导致版本号混乱、交接文档与实际状态不符。
+
+#### 文档版本独立管理
+
+```
+各环境文档:
+  main:
+    docs/main/
+      CHANGELOG.md      # 生产版本变更日志
+      VERSION.md        # 生产版本号
+      handoff.md        # 生产交接文档
+
+  develop:
+    docs/develop/
+      CHANGELOG.md      # 开发版本变更日志
+      VERSION.md        # 开发版本号
+      sprint-plan.md    # 当前Sprint计划
+      handoff.md        # 开发交接文档
+
+  miniprogram:
+    docs/miniprogram/
+      CHANGELOG.md      # 小程序版本变更日志
+      VERSION.md        # 小程序版本号
+      handoff.md        # 小程序交接文档
+```
+
+#### 版本号独立管理
+
+```
+各环境版本号:
+  main:      v1.0.0 (生产发布版本)
+  develop:   v1.1.0-dev (开发中版本)
+  miniprogram: v0.1.0-mp (小程序版本)
+
+版本号规则:
+  - main版本号只在 release 合入时更新
+  - develop版本号在每个Sprint结束时更新
+  - miniprogram版本号独立管理
+  - 各环境版本号互不影响
+```
+
+#### 交接文档独立维护
+
+```
+交接文档内容:
+  每个环境独立维护自己的交接文档，包含:
+    - 当前状态
+    - 最新变更
+    - 待办事项
+    - 阻塞项
+
+交接文档更新时机:
+    - 每个Sprint结束
+    - 每次版本发布
+    - 每次重大Bug修复
+
+交接文档检查:
+    □ 日期是最新的
+    - 版本号与实际一致
+    - 变更记录与git commit对应
 ```
 
 ---

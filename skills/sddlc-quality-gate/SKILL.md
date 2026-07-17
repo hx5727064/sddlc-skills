@@ -4,12 +4,20 @@ description: "SDDLC阶段门禁检查技能：8阶段各阶段通过条件、L/S
 license: MIT
 compatibility: opencode
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   domain: project-management
   triggers: 门禁检查, 质量门禁, 阶段门禁, 通关检查, quality gate, phase gate, stage gate
   role: specialist
   scope: verification
   related-skills: sddlc-initiator, sddlc-requirement, sddlc-architecture, sddlc-development, sddlc-testing, sddlc-release, sddlc-operations
+  changelog:
+    - version: "2.0.0"
+      date: "2026-07-17"
+      changes:
+        - "新增 §阶段5 门禁：分支保护+版本标签+文档更新检查"
+        - "新增 §文档版本环境隔离检查清单（main/develop/miniprogram各环境文档独立维护）"
+        - "新增 §发布前文档版本验证（版本号一致性+变更日志+交接文档）"
+      source: "历史推演项目Sprint 65经验"
 ---
 
 # SDDLC 阶段门禁检查技能 (Quality Gate)
@@ -122,6 +130,43 @@ metadata:
 □ 安全扫描零高危            ❌    ✅    ✅
 □ 测试退出标准已满足        ❌    ❌    ✅
 □ 全量覆盖率 ≥ 90%         ❌    ❌    ✅
+■ 新增强制项:
+□ 分支保护规则已配置        ✅    ✅    ✅   ← 防止main被直接push
+□ Git tag已创建             ✅    ✅    ✅   ← 防止版本无法回退
+□ CHANGELOG.md已更新        ✅    ✅    ✅   ← 防止变更日志缺失
+□ VERSION.md已更新          ✅    ✅    ✅   ← 防止版本号不一致
+□ 交接文档已更新            ✅    ✅    ✅   ← 防止文档与实际不符
+```
+
+### 阶段5b：文档版本环境隔离检查（发布前强制）
+
+> **实际项目教训**：历史推演项目发布到v5.7.2，但交接文档还停留在v5.6.0，版本历史混乱。各环境（main/develop/miniprogram）共享同一套文档导致版本号交叉污染。
+
+#### 文档版本独立检查清单
+
+```
+检查项                          适用环境     检查方法
+────────────────────────────────────────────────────
+□ main分支文档版本号与tag一致      main      git tag -l + cat VERSION.md
+□ develop分支文档版本号与开发一致   develop   cat docs/develop/VERSION.md
+□ miniprogram版本号独立管理        miniprogram cat docs/miniprogram/VERSION.md
+□ 各环境CHANGELOG独立维护          all       文件存在且内容不交叉
+□ 各环境交接文档独立维护           all       文件存在且日期最新
+□ 文档中的版本号与git tag对应      all       grep版本号 vs git tag -l
+```
+
+#### 版本号一致性验证
+
+```
+验证步骤:
+  1. git tag -l "v*" | sort -V | tail -1  # 获取最新tag
+  2. cat VERSION.md | grep version         # 获取文档版本号
+  3. 对比两者是否一致
+
+不一致处理:
+  - main分支: 必须修复后才能发布
+  - develop分支: 记录差异，Sprint结束前修复
+  - miniprogram: 独立管理，不影响main
 ```
 
 ### 阶段6：发布 → 运维
