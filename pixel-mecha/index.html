@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b12">
+  <title>IRON RIVALS // 像素机甲对战</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cabinet">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">IRON<span>//</span>RIVALS</span>
+        <span class="brand-sub">PIXEL MECHA DUEL</span>
+      </div>
+      <div class="topbar-right">
+        <span class="system-pill"><i></i> SYSTEM READY</span>
+        <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">SOUND ON</button>
+      </div>
+    </header>
+
+    <main class="bezel" id="bezel">
+      <div class="screen">
+        <canvas id="game" width="640" height="360" aria-label="像素机甲对战游戏画面"></canvas>
+        <div class="scanlines" aria-hidden="true"></div>
+        <div class="glare" aria-hidden="true"></div>
+
+        <section class="overlay menu-overlay" id="menuOverlay" aria-label="开始菜单">
+          <div class="menu-card">
+            <div class="eyebrow"><span></span> NEON DISTRICT · ROUND 01</div>
+            <h1 class="game-title">
+              <span class="title-en">IRON RIVALS</span>
+              <span class="title-cn">铁 甲 争 锋</span>
+            </h1>
+            <p class="game-desc">两台实验机甲，一座霓虹屋顶。<br>击溃对手，或者被熔成一堆废铁。</p>
+
+            <div class="fighter-lineup">
+              <div class="fighter-chip blue">
+                <b>01</b>
+                <span>VANGUARD<small>BLUE UNIT</small></span>
+              </div>
+              <div class="versus">VS</div>
+              <div class="fighter-chip red">
+                <b>02</b>
+                <span>RAVAGER<small>RED UNIT</small></span>
+              </div>
+            </div>
+
+            <div class="mode-label">SELECT MODE // 选择模式</div>
+            <div class="mode-grid">
+              <button class="mode-btn primary" data-mode="cpu" type="button">
+                <span class="mode-key">1</span>
+                <span class="mode-copy"><b>单人对战</b><small>VS CPU · 推荐</small></span>
+                <span class="mode-arrow">▶</span>
+              </button>
+              <button class="mode-btn" data-mode="2p" type="button">
+                <span class="mode-key">2</span>
+                <span class="mode-copy"><b>双人对战</b><small>LOCAL 2 PLAYERS</small></span>
+                <span class="mode-arrow">▶</span>
+              </button>
+            </div>
+            <p class="hint">按 <kbd>1</kbd> / <kbd>2</kbd> 快速开始 · 建议使用键盘游玩</p>
+          </div>
+        </section>
+
+        <section class="overlay modal-overlay hidden" id="pauseOverlay" aria-label="游戏暂停">
+          <div class="modal-card">
+            <div class="modal-tag">SYSTEM HALT</div>
+            <h2>暂停</h2>
+            <p>战斗数据已冻结。</p>
+            <div class="modal-actions">
+              <button class="ui-btn primary" id="resumeBtn" type="button">继续战斗 <kbd>ESC</kbd></button>
+              <button class="ui-btn" id="restartPauseBtn" type="button">重新开始 <kbd>R</kbd></button>
+              <button class="ui-btn ghost" id="menuPauseBtn" type="button">返回标题</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="overlay modal-overlay hidden" id="resultOverlay" aria-label="战斗结果">
+          <div class="modal-card result-card">
+            <div class="modal-tag" id="resultTag">COMBAT OVER</div>
+            <h2 id="resultTitle">VANGUARD WINS</h2>
+            <p id="resultSub">首级击破 · 对手机体已停止响应</p>
+            <div class="result-stats" id="resultStats">
+              <div><span>用时</span><b id="statTime">00:00</b></div>
+              <div><span>胜者装甲</span><b id="statHp">100%</b></div>
+              <div><span>有效打击</span><b id="statHits">0</b></div>
+            </div>
+            <div class="modal-actions">
+              <button class="ui-btn primary" id="restartBtn" type="button">再战一局 <kbd>R</kbd></button>
+              <button class="ui-btn ghost" id="menuBtn" type="button">返回标题</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="controls">
+      <div class="control-group p1">
+        <span class="control-title">P1 // VANGUARD</span>
+        <span><kbd>A</kbd><kbd>D</kbd> 移动</span>
+        <span><kbd>W</kbd> 跳跃</span>
+        <span><kbd>F</kbd> 攻击</span>
+        <span><kbd>G</kbd> 防御</span>
+      </div>
+      <div class="control-group p2">
+        <span class="control-title">P2 // RAVAGER</span>
+        <span><kbd>←</kbd><kbd>→</kbd> 移动</span>
+        <span><kbd>↑</kbd> 跳跃</span>
+        <span><kbd>K</kbd> 攻击</span>
+        <span><kbd>L</kbd> 防御</span>
+      </div>
+      <div class="control-group system">
+        <span><kbd>ESC</kbd> 暂停</span>
+        <span><kbd>R</kbd> 重开</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
